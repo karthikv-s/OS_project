@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OS Dashboard</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: "Segoe UI", Arial;
+        background: url("https://wallpaperaccess.com/full/317501.jpg") no-repeat center/cover;
+    }
+
+    /* Desktop Icons */
+    .desktop {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        color: white;
+    }
+
+    .icon {
+        width: 80px;
+        text-align: center;
+        margin-bottom: 25px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .icon:hover {
+        transform: scale(1.1);
+    }
+
+    .icon img {
+        width: 60px;
+        filter: drop-shadow(0 2px 3px black);
+    }
+
+    /* Window */
+    .window {
+        position: absolute;
+        top: 120px;
+        left: 200px;
+        width: 500px;
+        height: 350px;
+        background: rgba(255, 255, 255, 0.18);
+        border-radius: 12px;
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        display: none;
+        animation: fadeIn 0.28s;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .window-header {
+        height: 40px;
+        background: rgba(0,0,0,0.35);
+        color: white;
+        padding: 10px;
+        border-radius: 12px 12px 0 0;
+        cursor: move;
+        font-size: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .close-btn {
+        cursor: pointer;
+        font-size: 20px;
+        color: red;
+        font-weight: bold;
+    }
+
+    .window-body {
+        padding: 15px;
+        color: white;
+        height: calc(100% - 60px);
+        overflow-y: auto;
+    }
+
+    /* Taskbar */
+    .taskbar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 55px;
+        width: 100%;
+        background: rgba(25,25,25,0.85);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        gap: 15px;
+    }
+
+    .task-icon img {
+        width: 38px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .task-icon img:hover {
+        transform: scale(1.2);
+    }
+
+    /* Start Menu */
+    .start-menu {
+        position: absolute;
+        bottom: 60px;
+        left: 20px;
+        width: 260px;
+        height: 320px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255,255,255,0.3);
+        display: none;
+        animation: fadeIn 0.28s;
+        padding: 15px;
+        color: white;
+    }
+
+    .start-menu h3 {
+        margin-top: 0;
+        font-size: 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.4);
+        padding-bottom: 8px;
+    }
+
+    .start-item {
+        padding: 10px 0;
+        cursor: pointer;
+        font-size: 17px;
+    }
+
+    .start-item:hover {
+        opacity: 0.7;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Desktop Icons -->
+<div class="desktop">
+    <div class="icon" onclick="openWindow()">
+        <img src="https://cdn-icons-png.flaticon.com/512/716/716784.png">
+        <p>Files</p>
+    </div>
+
+    <div class="icon" onclick="alert('Browser coming soon!')">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png">
+        <p>Browser</p>
+    </div>
+</div>
+
+<!-- Window -->
+<div class="window" id="myWindow">
+    <div class="window-header" id="header">
+        File Explorer
+        <span class="close-btn" onclick="closeWindow()">×</span>
+    </div>
+    <div class="window-body">
+        <h3>Welcome to your OS Dashboard!</h3>
+        <p>This is your simulated operating system environment.</p>
+        <ul>
+            <li>Apps</li>
+            <li>Files</li>
+            <li>Settings</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Start Menu -->
+<div class="start-menu" id="startMenu">
+    <h3>Start Menu</h3>
+    <div class="start-item" onclick="openWindow()">📁 File Explorer</div>
+    <div class="start-item" onclick="alert('Settings coming soon!')">⚙️ Settings</div>
+    <div class="start-item" onclick="window.location='index.html'">🔒 Logout</div>
+</div>
+
+<!-- Taskbar -->
+<div class="taskbar">
+    <div class="task-icon" onclick="toggleStartMenu()">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png">
+    </div>
+
+    <div class="task-icon" onclick="openWindow()">
+        <img src="https://cdn-icons-png.flaticon.com/512/716/716784.png">
+    </div>
+</div>
+
+<script>
+    /* Open / Close Window */
+    function openWindow() {
+        document.getElementById("myWindow").style.display = "block";
+    }
+    function closeWindow() {
+        document.getElementById("myWindow").style.display = "none";
+    }
+
+    /* Start Menu Toggle */
+    function toggleStartMenu() {
+        const menu = document.getElementById("startMenu");
+        menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    /* Drag Window */
+    dragElement(document.getElementById("myWindow"));
+
+    function dragElement(elmnt) {
+        const header = document.getElementById("header");
+        let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+
+        header.onmousedown = dragMouseDown;
+
+        function dragMouseDown(e) {
+            e = e || window.event;
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            document.onmouseup = closeDrag;
+            document.onmousemove = drag;
+        }
+
+        function drag(e) {
+            e = e || window.event;
+            pos1 = pos3 - e.clientX;
+            pos2 = pos4 - e.clientY;
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+
+            elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+            elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+        }
+
+        function closeDrag() {
+            document.onmouseup = null;
+            document.onmousemove = null;
+        }
+    }
+</script>
+
+</body>
+</html>

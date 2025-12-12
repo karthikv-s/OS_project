@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Windows — Secure Sign in</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="left-panel">
+      <div class="logo">MyCompany</div>
+      <div class="welcome">
+        <h1>Welcome back</h1>
+        <p>Sign in to your account</p>
+      </div>
+      <div class="os-info">
+        <div class="time" id="time">--:--</div>
+        <div class="date" id="date">Loading date…</div>
+      </div>
+    </div>
+
+    <div class="login-panel" role="main" aria-labelledby="signin-title">
+      <div class="card">
+        <div class="avatar" aria-hidden="true">👤</div>
+        <h2 id="signin-title">Sign in</h2>
+
+        <label class="field">
+          <span class="label-text">Username</span>
+          <input id="user" type="text" placeholder="admin" autocomplete="username" />
+        </label>
+
+        <label class="field">
+          <span class="label-text">Password</span>
+          <input id="pass" type="password" placeholder="••••••••" autocomplete="current-password" />
+        </label>
+
+        <label class="field">
+          <span class="label-text">One-time code (TOTP)</span>
+          <div class="otp-row">
+            <input id="otp" type="text" placeholder="123456" inputmode="numeric" />
+            <button id="show-otp" class="ghost">Show OTP</button>
+          </div>
+          <small class="hint">Demo TOTP is time-based (30s). Use "Show OTP" during presentation.</small>
+        </label>
+
+        <div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+        <button id="login-btn" class="primary">Sign in</button>
+
+        <div class="links">
+          <a href="#" id="forgot">Forgot password?</a>
+          <a href="#" id="help">Help</a>
+        </div>
+
+        <div class="footer-note">
+          <small>Demo mode — not for production. Username: <b>admin</b> Password: <b>SecurePass123</b></small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
